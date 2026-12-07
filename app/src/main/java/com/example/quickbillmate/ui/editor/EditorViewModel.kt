@@ -43,7 +43,7 @@ data class ItemRow(
     val pack: String = "",
     val note: String = "",
 ) {
-    /** 数量：整数，允许负数（退货）；超出 -999～9999 时收敛到边界。 */
+    /** 数量：允许一位小数与负数（退货）；超出 -999～9999 时收敛到边界。 */
     fun qty(): Double = QtyInput.clamp(qtyText.toDoubleOrNull() ?: 0.0)
 
     fun price(): Double = priceText.toDoubleOrNull() ?: 0.0
@@ -660,7 +660,7 @@ private fun BillItem.toRow(): ItemRow = ItemRow(
     name = name,
     spec = spec,
     unit = unit,
-    qtyText = qty.toLong().toString(),
+    qtyText = QtyInput.format(qty),
     priceText = Money.format(price),
     pack = pack,
     note = note,

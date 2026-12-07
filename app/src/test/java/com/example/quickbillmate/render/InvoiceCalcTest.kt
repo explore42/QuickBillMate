@@ -9,6 +9,8 @@ class InvoiceCalcTest {
     fun `行金额等于数量乘单价`() {
         assertEquals(350.0, RenderItem(qty = 10.0, price = 35.0).amount(), 1e-9)
         assertEquals(123.46, RenderItem(qty = 3.0, price = 41.153).amount(), 1e-9)
+        assertEquals(52.5, RenderItem(qty = 1.5, price = 35.0).amount(), 1e-9)
+        assertEquals(-52.5, RenderItem(qty = -1.5, price = 35.0).amount(), 1e-9)
     }
 
     @Test

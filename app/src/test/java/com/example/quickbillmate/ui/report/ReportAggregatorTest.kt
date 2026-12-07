@@ -112,4 +112,18 @@ class ReportAggregatorTest {
         val customer = ReportAggregator.customerStats(listOf(refund), mapOf(10L to refundItems))
         assertEquals(-70.0, customer.single().amount, 0.0001)
     }
+
+    @Test
+    fun `小数数量聚合无浮点尾差`() {
+        val b = bill(11, "赵老板", "2026-08-05")
+        val items = listOf(
+            item(11, "腻子粉", 1.5, 20.0),
+            item(11, "腻子粉", 0.3, 20.0),
+            item(11, "腻子粉", -0.2, 20.0),
+        )
+        val stats = ReportAggregator.productStats(listOf(b), mapOf(11L to items))
+        val niFen = stats.single()
+        assertEquals(1.6, niFen.qty, 0.0001)
+        assertEquals(32.0, niFen.amount, 0.0001)
+    }
 }

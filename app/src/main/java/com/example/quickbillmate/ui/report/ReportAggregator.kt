@@ -3,6 +3,7 @@ package com.example.quickbillmate.ui.report
 import com.example.quickbillmate.data.db.Bill
 import com.example.quickbillmate.data.db.BillItem
 import com.example.quickbillmate.util.Money
+import com.example.quickbillmate.util.QtyInput
 
 /** 时间序列上的一个点（按月或按天）。 */
 data class TimePoint(
@@ -85,7 +86,7 @@ object ReportAggregator {
             RankEntry(
                 name = name,
                 billCount = pairs.map { it.first.id }.distinct().size,
-                qty = Money.round2(pairs.sumOf { it.second.qty }),
+                qty = QtyInput.round1(pairs.sumOf { it.second.qty }),
                 amount = Money.round2(
                     pairs.sumOf { Money.round2(it.second.qty * it.second.price) }
                 ),
@@ -101,7 +102,7 @@ object ReportAggregator {
         return top + RankEntry(
             name = "其他",
             billCount = rest.sumOf { it.billCount },
-            qty = Money.round2(rest.sumOf { it.qty }),
+            qty = QtyInput.round1(rest.sumOf { it.qty }),
             amount = Money.round2(rest.sumOf { it.amount }),
         )
     }

@@ -49,6 +49,7 @@ import com.example.quickbillmate.ui.theme.AppThemeTypography
 import com.example.quickbillmate.ui.theme.Ds
 import com.example.quickbillmate.util.BillNumber
 import com.example.quickbillmate.util.Money
+import com.example.quickbillmate.util.QtyInput
 import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
 import com.patrykandpatrick.vico.compose.cartesian.rememberCartesianChart
 import com.patrykandpatrick.vico.compose.cartesian.layer.rememberColumnCartesianLayer
@@ -439,7 +440,7 @@ private fun RankTab(
                     )
                     Text(
                         if (showQty) {
-                            "${entry.billCount} 单 · ${Money.format(entry.qty)} 件"
+                            "${entry.billCount} 单 · ${QtyInput.format(entry.qty)} 件"
                         } else {
                             "${entry.billCount} 单"
                         },

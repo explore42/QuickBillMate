@@ -73,6 +73,7 @@ import com.example.quickbillmate.ui.common.SectionCard
 import com.example.quickbillmate.ui.editor.presetDisplayName
 import com.example.quickbillmate.util.BillNumber
 import com.example.quickbillmate.util.Money
+import com.example.quickbillmate.util.QtyInput
 import com.example.quickbillmate.util.PhoneUtil
 import top.yukonga.miuix.kmp.basic.Button
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
@@ -298,7 +299,7 @@ fun BillViewScreen(
                                 }
                                 Column(horizontalAlignment = Alignment.End) {
                                     Text(
-                                        "${item.qty.toLong()} × ${Money.format(item.price)}",
+                                        "${QtyInput.format(item.qty)} × ${Money.format(item.price)}",
                                         style = AppThemeTypography.bodySmall,
                                         color = AppThemeColors.onSurfaceVariant,
                                     )

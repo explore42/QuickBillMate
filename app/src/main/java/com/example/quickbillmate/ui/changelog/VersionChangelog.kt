@@ -14,8 +14,19 @@ data class VersionChange(
  */
 object VersionChangelog {
 
-    /** 全部已发布版本说明，按 versionCode 升序维护。 */
+    /** 全部已发布版本说明，按 versionCode 降序维护。 */
     val entries: List<VersionChange> = listOf(
+        VersionChange(
+            versionCode = 9,
+            versionName = "1.2.4",
+            title = "v1.2.4 主要更新",
+            important = listOf(
+                "优化：商品数量支持输入一位小数（如 1.5、-1.5），适配散装/按重量或长度开单与退货场景",
+            ),
+            others = listOf(
+                "优化：单据图片、详情页与报表统一按整数省略 .0、小数保留一位展示，加减步进按钮保持 ±1 且避免小数误差",
+            ),
+        ),
         VersionChange(
             versionCode = 8,
             versionName = "1.2.3",

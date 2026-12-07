@@ -901,7 +901,7 @@ private fun ItemCardEditor(
     onEditIndex: () -> Unit,
 ) {
     val haptics = LocalHaptics.current
-    val qtyValue = row.qtyText.toIntOrNull() ?: 0
+    val qtyValue = row.qty()
     val amountValue = row.amount()
     // 被拖卡片：主色内描边 + 纵向轻微放大 + 更高阴影，明确“这张卡正被拖动”
     val cardShape = RoundedCornerShape(Ds.md + 4.dp)
@@ -1035,10 +1035,10 @@ private fun ItemCardEditor(
                 StepperButton(
                     symbol = "−",
                     contentDescription = "数量减一",
-                    enabled = qtyValue > QtyInput.MIN,
+                    enabled = qtyValue > QtyInput.MIN.toDouble(),
                     onClick = {
                         haptics.tick()
-                        onUpdate(row.copy(qtyText = (qtyValue - 1).toString()))
+                        onUpdate(row.copy(qtyText = QtyInput.format(QtyInput.step(qtyValue, -1))))
                     },
                 )
                 TextField(
@@ -1046,17 +1046,17 @@ private fun ItemCardEditor(
                     onValueChange = { value -> onUpdate(row.copy(qtyText = QtyInput.sanitize(value))) },
                     label = "数量",
                     singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     modifier = Modifier.weight(1f),
                 )
                 StepperButton(
                     symbol = null,
                     icon = MiuixIcons.Add,
                     contentDescription = "数量加一",
-                    enabled = qtyValue < QtyInput.MAX,
+                    enabled = qtyValue < QtyInput.MAX.toDouble(),
                     onClick = {
                         haptics.tick()
-                        onUpdate(row.copy(qtyText = (qtyValue + 1).toString()))
+                        onUpdate(row.copy(qtyText = QtyInput.format(QtyInput.step(qtyValue, 1))))
                     },
                 )
                 TextField(

@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.toIntSize
 import androidx.core.graphics.toColorInt
 import com.example.quickbillmate.util.Money
+import com.example.quickbillmate.util.QtyInput
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.abs
 
@@ -339,7 +340,7 @@ internal fun InvoiceDocument(invoice: RenderInvoice, params: StyleParams) {
                                     1 -> item.name
                                     2 -> item.spec
                                     3 -> item.unit
-                                    4 -> item.qty.toLong().toString()
+                                    4 -> QtyInput.format(item.qty)
                                     5 -> Money.format(item.price)
                                     7 -> item.note
                                     8 -> Money.format(item.amount())
